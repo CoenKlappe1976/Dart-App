@@ -1,0 +1,206 @@
+:root {
+    --bg-color: #121212;
+    --surface-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --primary-color: #00ff9d;
+    /* Neon Green */
+    --secondary-color: #00d4ff;
+    /* Neon Blue */
+    --danger-color: #ff4d4d;
+    /* Neon Red */
+    --accent-color: #ff00ff;
+    /* Neon Magenta */
+    --font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#app {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: var(--surface-color);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    margin: 0 0 1rem 0;
+    text-align: center;
+}
+
+h1 {
+    color: var(--primary-color);
+}
+
+h2 {
+    color: var(--secondary-color);
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: transform 0.1s, opacity 0.2s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #000;
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: #000;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: #fff;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background-color: #2a2a2a;
+    color: #fff;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: 2px solid var(--primary-color);
+    border-color: transparent;
+}
+
+/* Setup Screen */
+.setup-form {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #2a2a2a;
+    border-radius: 12px;
+}
+
+.team-list {
+    margin-top: 20px;
+}
+
+.team-item {
+    background-color: #333;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Game Screen */
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: linear-gradient(145deg, #2a2a2a, #222);
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+
+.current-score {
+    font-size: 5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+    margin: 10px 0;
+}
+
+.player-info {
+    font-size: 1.5rem;
+    color: var(--text-color);
+}
+
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: auto;
+}
+
+.numpad button {
+    background-color: #333;
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 20px;
+    margin: 0;
+}
+
+.numpad button.action-btn {
+    background-color: var(--secondary-color);
+    color: #000;
+}
+
+.numpad button.confirm-btn {
+    background-color: var(--primary-color);
+    color: #000;
+    grid-column: span 3;
+}
+
+/* Winner Screen */
+.winner-screen {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.winner-name {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin: 20px 0;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
